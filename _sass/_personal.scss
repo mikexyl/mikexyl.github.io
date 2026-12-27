@@ -254,6 +254,58 @@ a:focus-visible, button:focus-visible {
   iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 }
 
+.recording {
+  position: relative;
+  width: min(1050px, calc(100vw - 30px));
+  aspect-ratio: 1600 / 820;
+  margin: 1.5rem 0 0;
+  overflow: hidden;
+  border: 1px solid var(--site-outline);
+  border-radius: 8px;
+  background: #0a0c12;
+
+  // The viewer has several panels, so it gets more height than the picture.
+  &:has(iframe) { aspect-ratio: 3 / 2; max-height: 90vh; }
+
+  iframe, .recording-start { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: none; }
+
+  .recording-start {
+    cursor: pointer;
+
+    img { display: block; width: 100%; height: 100%; object-fit: cover; transition: opacity 180ms ease; }
+    &:hover img { opacity: 0.75; }
+    &:focus-visible { outline-offset: -5px; }
+  }
+}
+
+.recording-label {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  padding: 0.6rem 1.2rem;
+  border-radius: 5px;
+  background: #087f8c;
+  color: white;
+  font-size: 1rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transform: translate(-50%, -50%);
+
+  span { color: inherit; }
+  small { margin-left: 0.4rem; opacity: 0.85; }
+}
+
+.recording-links { margin: 0.4rem 0 1rem; font-size: 0.9rem; }
+
+.recording-note {
+  margin-top: 2.5rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--site-outline);
+  color: var(--site-muted);
+  font-size: 0.9rem;
+  line-height: 1.65;
+}
+
 .cv-panel {
   margin-bottom: 2rem;
   padding: 2.5rem;

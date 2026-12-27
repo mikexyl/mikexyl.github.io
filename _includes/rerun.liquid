@@ -1,0 +1,11 @@
+{% comment %} A Rerun recording in the page. It loads only after a click, because recordings are large.
+  file: path of the .rrd; poster: image; alt: text for the image; size: for the button. The recording
+  and the viewer need the same Rerun version. {% endcomment %}
+{% assign viewer = "https://app.rerun.io/version/0.47.0/?hide_welcome_screen&theme=dark&url=" %}
+<div class="recording">
+  <button type="button" class="recording-start" data-viewer="{{ viewer }}" data-file="{{ include.file | relative_url }}" data-title="{{ include.alt | escape }}">
+    <img src="{{ include.poster | relative_url }}" alt="{{ include.alt | escape }}" width="1600" height="820">
+    <span class="recording-label"><span aria-hidden="true">▶</span> Explore in 3D <small>{{ include.size }}</small></span>
+  </button>
+</div>
+<p class="recording-links"><a href="{{ viewer }}{{ include.file | absolute_url | url_encode }}">Full screen <span aria-hidden="true">↗</span></a></p>
