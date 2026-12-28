@@ -16,6 +16,16 @@ With CoLiBS, a team of robots with LiDARs maps large places together. Each robot
 - **Little data to find a match.** Robots compare compact descriptors of their tiles. Only when two tiles look alike do they exchange a thinned point cloud to check the match.
 - **Shared beliefs.** The robots correct their maps with [CBS]({{ '/projects/cbs/' | relative_url }}), our distributed pose graph solver. They share beliefs about their poses, not their measurements.
 
+## Fourteen robots, in the air and on the ground
+
+{% include rerun.liquid file="https://huggingface.co/datasets/mikexyl/colibs-graco/resolve/main/colibs_graco.rrd" poster="/projects/colibs/poster-graco.jpg" size="88 MB" alt="3D map of a university campus with buildings, trees and an amphitheatre, built by eight drones and six ground vehicles. Each robot's part has its own colour" %}
+
+Eight drones and six ground vehicles map a university campus. None of them knows where the others are, so they start with 14 separate maps. Robots that recognise the same place join their maps, also when one saw it from the air and the other from the road. After 5 min 37 s, all 14 share one map.
+
+Together the robots covered 6.9 km and sent each other 420 MB. The team's position error is 1.25 m. One ground vehicle (G1) adds most to it: it lost track of its motion in its first 20 seconds, where its path is up to 18 m off.
+
+<p class="recording-note">Blue, green and violet: the drones, A1 to A8. Red, orange, yellow and pink: the ground vehicles, G1 to G6. White lines join places that two robots both recognised. Until robots share a map, their maps are drawn apart. Stray points are hidden. The error is the root mean square over all trajectories. The recordings are from the <a href="https://github.com/SYSU-RoboticsLab/GrAco">GRACO dataset</a> (<a href="https://doi.org/10.1109/LRA.2023.3234802">Zhu et al., 2023</a>), thinned and coloured for this replay. They were made on different days. Here all robots start at once and play at half speed, each in its own container, without a limit on the network. ROS 2's own messages for finding other robots, another 593 MB, aren't counted. The replay ends once the map has settled to within 10 cm. The solvers went on exchanging small corrections after that.</p>
+
 ## Three robots, two buildings
 
 {% include rerun.liquid file="https://huggingface.co/datasets/mikexyl/colibs-neuroam/resolve/main/colibs_neuroam.rrd" poster="/projects/colibs/poster.jpg" size="74 MB" alt="3D map of two connected buildings, built by three robots. Each robot's part has its own colour: blue, pink and orange" %}
