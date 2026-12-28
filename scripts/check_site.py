@@ -25,7 +25,7 @@ class Page(HTMLParser):
 root = Path("_site").resolve()
 required = ["index.html", "projects/index.html", "publications/index.html", "cv/index.html",
             "projects/code-slam/index.html", "projects/cbs/index.html", "projects/coxgraph/index.html",
-            "projects/belvio/index.html", "projects/belvio/collab-vio-demo.rrd", "projects/belvio/collab-vio-corridors.rrd",
+            "projects/colibs/index.html", "projects/belvio/index.html", "projects/belvio/collab-vio-demo.rrd", "projects/belvio/collab-vio-corridors.rrd",
             "projects/coxgraph/Coxgraph.pdf", "projects/coxgraph/IROS21_0958_VI_fi.mp4",
             "assets/css/main.css", "assets/css/tailwind.css"]
 errors = [f"Missing output: {name}" for name in required if not (root / name).is_file()]
