@@ -24,15 +24,15 @@ Position error between robots: **16.5 cm** when each robot tracks alone, **4.1 c
 
 Position error between robots when they return to the first room, after more than four minutes: **114 cm** alone, **3.3 cm** with BelVIO. After the run, [CBS]({{ '/projects/cbs/' | relative_url }}), our distributed pose graph solver, corrects the map.
 
-## Two robots 40 m apart on a campus
+## Three robots side by side in a simulated street
 
-{% include rerun.liquid file="/projects/belvio/collab-vio-campus.rrd" poster="/projects/belvio/campus.jpg" size="19 MB" alt="Two robots 36 m apart on a grey map of a campus. Both see the same building entrance, and bright lines join its points in their camera images" %}
+{% include rerun.liquid file="/projects/belvio/collab-vio-street.rrd" poster="/projects/belvio/street.jpg" size="53 MB" alt="Three robots side by side on a grey map of a street. Bright lines join the same landmarks on trees and buildings in their camera images" %}
 
-The robot behind magnifies its image to recognize what the robot in front sees up to three times larger. Both then see the same landmarks from very different distances, which measures how far away these are. For landmarks 30 to 45 m away, the median depth error is **2.8%** with the views of one robot and **0.8%** with the views of both.
+A camera that moves forward learns little about how far away the things ahead are. A robot 5 m beside it sees them from another direction, like the second eye of a very wide stereo camera. For landmarks 40 to 80 m away, the median depth error is **7.1%** with one stereo image pair, **2.4%** with all views of one robot, and **1.2%** together with the robot beside it. The tab "Far landmarks" shows this from above.
 
-Median position error between the robots in the last 38 seconds: **2.3 m** alone, **0.38 m** with BelVIO. Earlier, the robots have little in common, only landmarks about 70 m away. The error is then larger with BelVIO (1.7 m) than for robots that track alone from a known start (1.0 m).
+Median position error between the robots after the first 30 seconds: **80 cm** alone, **10 cm** with BelVIO.
 
-<p class="recording-note">Bright curves join robots that see the same landmarks at that moment. Messages arrive 50 ms late. Room and office: errors are measured with motion capture, which covers only the first room. The recordings are from the <a href="https://cvg.cit.tum.de/data/datasets/visual-inertial-dataset">TUM VI dataset</a> (CC BY 4.0). They were made one after another and are replayed as one team. Campus: the two robots moved at the same time. Errors and the grey map come from LiDAR, which the robots do not use while they move; their stereo cameras were calibrated with it once before. The recordings are from the <a href="https://neufieldrobotics.github.io/NeuROAM/">NeuROAM dataset</a> (Gupta et al., 2026, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), with cropped images.</p>
+<p class="recording-note">Bright curves join robots that see the same landmarks at that moment. Messages arrive 50 ms late. Room and office: errors are measured with motion capture, which covers only the first room. The recordings are from the <a href="https://cvg.cit.tum.de/data/datasets/visual-inertial-dataset">TUM VI dataset</a> (CC BY 4.0). They were made one after another and are replayed as one team. Street: made with the simulator <a href="https://carla.org/">CARLA</a> (Dosovitskiy et al., 2017; assets <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Nothing else moves, and there is no motion blur. The stereo cameras are slightly miscalibrated, as real ones are, and each robot corrects this from its own images while it moves. Errors and the grey map come from the simulator, and the robots never use them.</p>
 
 <script>
   document.querySelectorAll(".recording-start").forEach((button) => button.addEventListener("click", () => {
