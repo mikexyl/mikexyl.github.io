@@ -14,7 +14,7 @@ class Page(HTMLParser):
         attrs = dict(attrs)
         if attrs.get("id"):
             self.ids.add(attrs["id"])
-        if tag in {"a", "link", "img", "script", "iframe", "source"}:
+        if tag in {"a", "link", "img", "script", "iframe", "source", "video"}:
             target = attrs.get("href") if tag in {"a", "link"} else attrs.get("src")
             if target:
                 self.links.append(target)
@@ -26,6 +26,7 @@ root = Path("_site").resolve()
 required = ["index.html", "projects/index.html", "publications/index.html", "cv/index.html",
             "projects/code-slam/index.html", "projects/cbs/index.html", "projects/coxgraph/index.html",
             "projects/colibs/index.html", "projects/belvio/index.html", "projects/belvio/collab-vio-demo.rrd", "projects/belvio/collab-vio-corridors.rrd", "projects/belvio/collab-vio-track.rrd",
+            "projects/belvio/alone-or-together-track.mp4", "projects/belvio/alone-or-together-failure.mp4",
             "projects/bbs/index.html", "projects/cbsim/index.html", "projects/dlidar/index.html",
             "projects/coxgraph/Coxgraph.pdf", "projects/coxgraph/IROS21_0958_VI_fi.mp4",
             "assets/css/main.css", "assets/css/tailwind.css"]

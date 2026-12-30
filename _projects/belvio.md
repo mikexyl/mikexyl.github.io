@@ -12,6 +12,30 @@ importance: 0
 
 Robots that track themselves with a camera and an IMU slowly drift apart. With BelVIO, robots that see the same landmarks correct each other while they move. Each robot runs its own visual-inertial odometry, sends the others its Gaussian belief about their recent poses, and uses the beliefs it receives in its own tracking. There is no central server.
 
+## Tracking alone or together
+
+{% include comparison.liquid file="/projects/belvio/alone-or-together-track.mp4" poster="/projects/belvio/alone-or-together-track.jpg" alt="Three robots on a running track from above, twice. Alone, the robots drift metres away from their true positions and the trees appear several times. With BelVIO they stay at their true positions and the trees appear once" %}
+
+**One common map.** Three robots drive side by side around a running track. The LiDAR points of each robot are drawn where its own estimate puts them: in its colour, or white where two robots agree. Alone, each robot drifts its own way, until the same trees appear two or three times. With BelVIO they appear once.
+
+{% include comparison.liquid file="/projects/belvio/alone-or-together-failure.mp4" poster="/projects/belvio/alone-or-together-failure.jpg" alt="Three robots in a room from above, twice. The images of Robot 1 are black for 20 seconds, two times. Alone, Robot 1 stays far from its true position afterwards. With BelVIO it returns to it at once" %}
+
+**Recovery after a camera failure.** We make the images of Robot 1 black for 20 seconds, two times. While it is blind, it has only its IMU and drifts metres away in both cases. When the images return, it sees landmarks that the others know, and with BelVIO its position is right again after about one second. Alone, it stays lost. With each of the three robots blind in turn, BelVIO brings it back within 5 seconds every time.
+
+<div>{% comment %} The theme makes the parent of a table scroll. {% endcomment %}
+<table class="results">
+  <thead><tr><th scope="col">Position error</th><th scope="col">Alone</th><th scope="col">With BelVIO</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Between three robots in a room</th><td>16.4 cm</td><td>4.3 cm</td></tr>
+    <tr><th scope="row">Between five robots, back in the first room after four minutes in an office</th><td>114 cm</td><td>3.5 cm</td></tr>
+    <tr><th scope="row">Between three robots on a running track</th><td>6.6 m</td><td>0.5 m</td></tr>
+    <tr><th scope="row">Of a robot in the room after its camera failed</th><td>139 cm</td><td>13 cm</td></tr>
+  </tbody>
+</table>
+</div>
+
+Sharing keeps the robots right relative to each other. It does not remove drift that they have in common: on the track, the path of each robot in the world is about as accurate as alone.
+
 ## Three robots in one room
 
 {% include rerun.liquid file="/projects/belvio/collab-vio-demo.rrd" poster="/projects/belvio/room.jpg" size="68 MB" alt="Three robots in a 3D model of a room, joined by bright curves where they see the same landmarks, next to their camera images" %}
@@ -32,9 +56,17 @@ Three wheeled robots drive one lap about 3 m apart. The ground is dark and unifo
 
 Median position error between the robots after the first 30 seconds: **6.6 m** alone, **0.5 m** with BelVIO. The camera of Robot 2 is probably calibrated 3 to 4% wrong, which explains most of the error that is left. The first link between Robots 1 and 2 is far off. The robots notice this from their next matches and replace it 5 seconds later.
 
-<p class="recording-note">Bright curves join robots that see the same landmarks at that moment. Messages arrive 50 ms late. Room and office: errors are measured with motion capture, which covers only the first room. The recordings are from the <a href="https://cvg.cit.tum.de/data/datasets/visual-inertial-dataset">TUM VI dataset</a> (CC BY 4.0). They were made one after another and are replayed as one team. Track: sequence Playground_1 of the <a href="https://pengyu-team.github.io/S3E/">S3E dataset</a> (Feng et al., 2024; <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), driven by three robots at the same time, from 20 seconds on. Errors and the grey points come from the LiDARs of the robots, which BelVIO does not use. The robots alone are placed once, where they fit the first 30 seconds best.</p>
+<p class="recording-note">Bright curves join robots that see the same landmarks at that moment. Messages arrive 50 ms late. Room and office: errors are measured with motion capture, which covers only the first room. The recordings are from the <a href="https://cvg.cit.tum.de/data/datasets/visual-inertial-dataset">TUM VI dataset</a> (CC BY 4.0). They were made one after another and are replayed as one team. Track: sequence Playground_1 of the <a href="https://pengyu-team.github.io/S3E/">S3E dataset</a> (Feng et al., 2024; <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), driven by three robots at the same time, from 20 seconds on. Errors and the grey points come from the LiDARs of the robots, which BelVIO does not use. The robots alone are placed once, where they fit the first 30 seconds best. Camera failure: the same room recordings, with images that we made black. Every path is fitted once to motion capture over the first 19 seconds. The table gives the mean over three runs, one for each blind robot, of the median error while it has images again.</p>
 
 <script>
+  // The videos play while they are visible, unless the reader prefers no motion.
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const visible = new IntersectionObserver((entries) => entries.forEach(({ target, isIntersecting }) => {
+      if (isIntersecting) target.play().catch(() => {});
+      else target.pause();
+    }), { threshold: 0.4 });
+    document.querySelectorAll(".comparison").forEach((video) => visible.observe(video));
+  }
   document.querySelectorAll(".recording-start").forEach((button) => button.addEventListener("click", () => {
     const frame = document.createElement("iframe");
     frame.src = button.dataset.viewer + encodeURIComponent(new URL(button.dataset.file, location.href).href);

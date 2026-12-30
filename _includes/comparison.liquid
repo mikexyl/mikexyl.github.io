@@ -1,0 +1,3 @@
+{% comment %} A short silent video in the page. It plays only while it is visible, see the script of the page.
+  file: path of the .mp4; poster: image; alt: text for the video. {% endcomment %}
+<video class="comparison" src="{{ include.file | relative_url }}" poster="{{ include.poster | relative_url }}" width="1600" height="900" muted loop playsinline controls preload="none" aria-label="{{ include.alt | escape }}"></video>

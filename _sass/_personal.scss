@@ -297,6 +297,30 @@ a:focus-visible, button:focus-visible {
 
 .recording-links { margin: 0.4rem 0 1rem; font-size: 0.9rem; }
 
+.comparison {
+  display: block;
+  width: min(1050px, calc(100vw - 30px));
+  height: auto;
+  aspect-ratio: 1600 / 900;
+  margin: 1.5rem 0 1rem;
+  border: 1px solid var(--site-outline);
+  border-radius: 8px;
+  background: #0a0c12;
+}
+
+.results {
+  width: 100%;
+  margin: 1.8rem 0 1.2rem;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+
+  th, td { padding: 0.55rem 0.8rem 0.55rem 0; border-bottom: 1px solid var(--site-outline); text-align: left; vertical-align: top; }
+  th[scope="row"] { font-weight: 400; }
+  thead th { color: var(--site-muted); font-size: 0.9rem; font-weight: 400; }
+  td { white-space: nowrap; }
+  td:last-child { font-weight: 700; }
+}
+
 .recording-note {
   margin-top: 2.5rem;
   padding-top: 1.2rem;
