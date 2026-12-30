@@ -24,15 +24,15 @@ Position error between robots: **16.4 cm** when each robot tracks alone, **4.3 c
 
 Position error between robots when they return to the first room, after more than four minutes: **114 cm** alone, **3.5 cm** with BelVIO. After the run, [CBS]({{ '/projects/cbs/' | relative_url }}), our distributed pose graph solver, corrects the map.
 
-## Three robots side by side in a simulated street
+## Three robots side by side on a running track
 
-{% include rerun.liquid file="/projects/belvio/collab-vio-street.rrd" poster="/projects/belvio/street.jpg" size="54 MB" alt="Three robots side by side on a grey map of a street. Bright lines join the same landmarks on trees and buildings in their camera images" %}
+{% include rerun.liquid file="/projects/belvio/collab-vio-track.rrd" poster="/projects/belvio/track.jpg" size="50 MB" alt="Three robots side by side on a running track, drawn on grey LiDAR points. Bright lines join the same landmarks on trees and buildings in their camera images" %}
 
-A camera that moves forward learns little about how far away the things ahead are. A robot 5 m beside it sees them from another direction, like the second eye of a very wide stereo camera. For landmarks 40 to 80 m away, the median depth error is **7.2%** with one stereo image pair, **2.4%** with all views of one robot, and **1.2%** together with the robot beside it. The tab "Far landmarks" shows this from above.
+Three wheeled robots drive one lap about 3 m apart. The ground is dark and uniform, so most landmarks that they share are on trees and buildings 30 to 130 m away. Such landmarks fix the direction between robots well, but the distance only weakly.
 
-Median position error between the robots after the first 30 seconds: **80 cm** alone, **7 cm** with BelVIO. At the crossing, after about one minute, BelVIO twice wrongly takes the relative position of two robots for lost and estimates it again. The error then rises to 30 to 50 cm for about three seconds in total.
+Median position error between the robots after the first 30 seconds: **6.6 m** alone, **0.5 m** with BelVIO. The camera of Robot 2 is probably calibrated 3 to 4% wrong, which explains most of the error that is left. The first link between Robots 1 and 2 is far off. The robots notice this from their next matches and replace it 5 seconds later.
 
-<p class="recording-note">Bright curves join robots that see the same landmarks at that moment. Messages arrive 50 ms late. Room and office: errors are measured with motion capture, which covers only the first room. The recordings are from the <a href="https://cvg.cit.tum.de/data/datasets/visual-inertial-dataset">TUM VI dataset</a> (CC BY 4.0). They were made one after another and are replayed as one team. Street: made with the simulator <a href="https://carla.org/">CARLA</a> (Dosovitskiy et al., 2017; assets <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Nothing else moves, and there is no motion blur. The stereo cameras are slightly miscalibrated, as real ones are, and each robot corrects this from its own images while it moves. Errors and the grey map come from the simulator, and the robots never use them.</p>
+<p class="recording-note">Bright curves join robots that see the same landmarks at that moment. Messages arrive 50 ms late. Room and office: errors are measured with motion capture, which covers only the first room. The recordings are from the <a href="https://cvg.cit.tum.de/data/datasets/visual-inertial-dataset">TUM VI dataset</a> (CC BY 4.0). They were made one after another and are replayed as one team. Track: sequence Playground_1 of the <a href="https://pengyu-team.github.io/S3E/">S3E dataset</a> (Feng et al., 2024; <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), driven by three robots at the same time, from 20 seconds on. Errors and the grey points come from the LiDARs of the robots, which BelVIO does not use. The robots alone are placed once, where they fit the first 30 seconds best.</p>
 
 <script>
   document.querySelectorAll(".recording-start").forEach((button) => button.addEventListener("click", () => {
