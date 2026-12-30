@@ -14,13 +14,13 @@ Robots that track themselves with a camera and an IMU slowly drift apart. With B
 
 ## Tracking alone or together
 
-{% include comparison.liquid file="https://huggingface.co/datasets/mikexyl/belvio-media/resolve/main/alone-or-together-track.mp4" poster="/projects/belvio/alone-or-together-track.jpg" alt="Three robots on a running track from above, twice. Alone, the robots drift metres away from their true positions and the trees appear several times. With BelVIO they stay at their true positions and the trees appear once" %}
+{% include comparison.liquid file="https://huggingface.co/datasets/mikexyl/belvio-media/resolve/main/alone-or-together-track.mp4" poster="/projects/belvio/alone-or-together-track.jpg" alt="Three robots on a running track from above, twice. Alone, the robots drift metres away from their true positions and the trees appear several times. With BelVIO they stay at their true positions and the trees appear once. At the end, the complete paths are compared with the true ones" %}
 
-**One common map.** Three robots drive side by side around a running track. The LiDAR points of each robot are drawn where its own estimate puts them: in its colour, or white where two robots agree. Alone, each robot drifts its own way, until the same trees appear two or three times. With BelVIO they appear once.
+**One common map.** Three robots drive side by side around a running track. The LiDAR points of each robot are drawn where its own estimate puts them: in its colour, or white where two robots agree. Alone, each robot drifts its own way, until the same trees appear two or three times. With BelVIO they appear once. The video ends with the complete paths, all three fitted together to the true paths from RTK satellite positioning. Without the first 30 seconds, they are 5.1 m off alone and 2.1 m off with BelVIO.
 
-{% include comparison.liquid file="https://huggingface.co/datasets/mikexyl/belvio-media/resolve/main/alone-or-together-failure.mp4" poster="/projects/belvio/alone-or-together-failure.jpg" alt="Three robots in a room from above, twice. The images of Robot 1 are black for 20 seconds, two times. Alone, Robot 1 stays far from its true position afterwards. With BelVIO it returns to it at once" %}
+{% include comparison.liquid file="https://huggingface.co/datasets/mikexyl/belvio-media/resolve/main/alone-or-together-failure.mp4" poster="/projects/belvio/alone-or-together-failure.jpg" alt="Three robots in a room from above, twice. The images of Robot 1 are black for 20 seconds, two times. Alone, Robot 1 stays far from its true position afterwards. With BelVIO it returns to it at once. At the end, its complete path is compared with the true one" %}
 
-**Recovery after a camera failure.** We make the images of Robot 1 black for 20 seconds, two times. While it is blind, it has only its IMU and drifts metres away in both cases. When the images return, it sees landmarks that the others know, and with BelVIO its position is right again after about one second. Alone, it stays lost. With each of the three robots blind in turn, BelVIO brings it back within 5 seconds every time.
+**Recovery after a camera failure.** We make the images of Robot 1 black for 20 seconds, two times. While it is blind, it has only its IMU and drifts metres away in both cases. When the images return, it sees landmarks that the others know, and with BelVIO its position is right again after about one second. Alone, it stays lost. With each of the three robots blind in turn, BelVIO brings it back within 5 seconds every time. The video ends with the complete path of Robot 1 after the first failure, without the times when it is blind.
 
 <div>{% comment %} The theme makes the parent of a table scroll. {% endcomment %}
 <table class="results">
@@ -34,7 +34,7 @@ Robots that track themselves with a camera and an IMU slowly drift apart. With B
 </table>
 </div>
 
-Sharing keeps the robots right relative to each other. It does not remove drift that they have in common: on the track, the path of each robot in the world is about as accurate as alone.
+Sharing keeps the robots right relative to each other. It does not remove drift that they have in common: on the track, the path of each robot by itself, without the others, is about as accurate as alone. What improves is how the paths fit together.
 
 ## Three robots in one room
 
