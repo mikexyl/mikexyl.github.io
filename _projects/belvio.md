@@ -14,11 +14,11 @@ Robots that track themselves with a camera and an IMU slowly drift apart. With B
 
 ## Tracking alone or together
 
-{% include comparison.liquid file="/projects/belvio/alone-or-together-track.mp4" poster="/projects/belvio/alone-or-together-track.jpg" alt="Three robots on a running track from above, twice. Alone, the robots drift metres away from their true positions and the trees appear several times. With BelVIO they stay at their true positions and the trees appear once" %}
+{% include comparison.liquid file="https://huggingface.co/datasets/mikexyl/belvio-media/resolve/main/alone-or-together-track.mp4" poster="/projects/belvio/alone-or-together-track.jpg" alt="Three robots on a running track from above, twice. Alone, the robots drift metres away from their true positions and the trees appear several times. With BelVIO they stay at their true positions and the trees appear once" %}
 
 **One common map.** Three robots drive side by side around a running track. The LiDAR points of each robot are drawn where its own estimate puts them: in its colour, or white where two robots agree. Alone, each robot drifts its own way, until the same trees appear two or three times. With BelVIO they appear once.
 
-{% include comparison.liquid file="/projects/belvio/alone-or-together-failure.mp4" poster="/projects/belvio/alone-or-together-failure.jpg" alt="Three robots in a room from above, twice. The images of Robot 1 are black for 20 seconds, two times. Alone, Robot 1 stays far from its true position afterwards. With BelVIO it returns to it at once" %}
+{% include comparison.liquid file="https://huggingface.co/datasets/mikexyl/belvio-media/resolve/main/alone-or-together-failure.mp4" poster="/projects/belvio/alone-or-together-failure.jpg" alt="Three robots in a room from above, twice. The images of Robot 1 are black for 20 seconds, two times. Alone, Robot 1 stays far from its true position afterwards. With BelVIO it returns to it at once" %}
 
 **Recovery after a camera failure.** We make the images of Robot 1 black for 20 seconds, two times. While it is blind, it has only its IMU and drifts metres away in both cases. When the images return, it sees landmarks that the others know, and with BelVIO its position is right again after about one second. Alone, it stays lost. With each of the three robots blind in turn, BelVIO brings it back within 5 seconds every time.
 
@@ -38,19 +38,19 @@ Sharing keeps the robots right relative to each other. It does not remove drift 
 
 ## Three robots in one room
 
-{% include rerun.liquid file="/projects/belvio/collab-vio-demo.rrd" poster="/projects/belvio/room.jpg" size="68 MB" alt="Three robots in a 3D model of a room, joined by bright curves where they see the same landmarks, next to their camera images" %}
+{% include rerun.liquid file="https://huggingface.co/datasets/mikexyl/belvio-media/resolve/main/collab-vio-demo.rrd" poster="/projects/belvio/room.jpg" size="68 MB" alt="Three robots in a 3D model of a room, joined by bright curves where they see the same landmarks, next to their camera images" %}
 
 Position error between robots: **16.4 cm** when each robot tracks alone, **4.3 cm** with BelVIO.
 
 ## Five robots on an office floor
 
-{% include rerun.liquid file="/projects/belvio/collab-vio-corridors.rrd" poster="/projects/belvio/corridors.jpg" size="84 MB" alt="Five robots on the 3D map of an office floor. Two of them see the same poster, and bright lines join its points in their camera images" %}
+{% include rerun.liquid file="https://huggingface.co/datasets/mikexyl/belvio-media/resolve/main/collab-vio-corridors.rrd" poster="/projects/belvio/corridors.jpg" size="84 MB" alt="Five robots on the 3D map of an office floor. Two of them see the same poster, and bright lines join its points in their camera images" %}
 
 Position error between robots when they return to the first room, after more than four minutes: **114 cm** alone, **3.5 cm** with BelVIO. After the run, [CBS]({{ '/projects/cbs/' | relative_url }}), our distributed pose graph solver, corrects the map.
 
 ## Three robots side by side on a running track
 
-{% include rerun.liquid file="/projects/belvio/collab-vio-track.rrd" poster="/projects/belvio/track.jpg" size="50 MB" alt="Three robots side by side on a running track, drawn on grey LiDAR points. Bright lines join the same landmarks on trees and buildings in their camera images" %}
+{% include rerun.liquid file="https://huggingface.co/datasets/mikexyl/belvio-media/resolve/main/collab-vio-track.rrd" poster="/projects/belvio/track.jpg" size="50 MB" alt="Three robots side by side on a running track, drawn on grey LiDAR points. Bright lines join the same landmarks on trees and buildings in their camera images" %}
 
 Three wheeled robots drive one lap about 3 m apart. The ground is dark and uniform, so most landmarks that they share are on trees and buildings 30 to 130 m away. Such landmarks fix the direction between robots well, but the distance only weakly.
 
