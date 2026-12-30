@@ -6,7 +6,7 @@ permalink: /projects/coxgraph/
 description: Globally consistent dense mapping across multiple robots, with compact communication of 3D submaps.
 img: /images/coxgraph.png
 venue: IROS · 2021
-authors: Xiangyu Liu, Weicai Ye, Chaoran Tian, Hujun Bao, and Guofeng Zhang
+authors: Xiangyu Liu, Weicai Ye, Chaoran Tian, Zhaopeng Cui, Hujun Bao, and Guofeng Zhang
 award: Best Paper Award Finalist · Safety, Security, and Rescue Robotics
 importance: 3
 resources:
