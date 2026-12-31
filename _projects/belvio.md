@@ -20,21 +20,50 @@ Robots that track themselves with a camera and an IMU slowly drift apart. With B
 
 {% include comparison.liquid file="https://huggingface.co/datasets/mikexyl/belvio-media/resolve/main/alone-or-together-failure.mp4" poster="/projects/belvio/alone-or-together-failure.jpg" alt="Three robots in a room from above, twice. The images of Robot 1 are black for 20 seconds, two times. Alone, Robot 1 stays far from its true position afterwards. With BelVIO it returns to it at once. At the end, its complete path is compared with the true one" %}
 
-**Recovery after a camera failure.** We make the images of Robot 1 black for 20 seconds, two times. While it is blind, it has only its IMU and drifts metres away in both cases. When the images return, it sees landmarks that the others know, and with BelVIO its position is right again after about one second. Alone, it stays lost. With each of the three robots blind in turn, BelVIO brings it back within 5 seconds every time. The video ends with the complete path of Robot 1 after the first failure, without the times when it is blind.
+**Recovery after a camera failure.** We make the images of Robot 1 black for 20 seconds, two times. While it is blind, it has only its IMU and drifts metres away in both cases. When the images return, it sees landmarks that the others know, and with BelVIO its position is right again after about one second. Alone, it stays lost. With each of the three robots blind in turn, BelVIO brings it back within 5 seconds every time. After that, its median error is **13 cm** with BelVIO and **139 cm** alone. The video ends with the complete path of Robot 1 after the first failure, without the times when it is blind.
+
+## What sharing improves
+
+We ran three teams of three robots, five times each: people with cameras in a room, drones in a room, and wheeled robots on a running track. Each team was run in three ways. **Alone**, each robot only tracks itself. With **matches only**, the robots also exchange the landmarks they have in common and use them to work out their relative positions, but their own tracking stays as it is. With **BelVIO**, the beliefs of the others go into each robot's own tracking.
+
+### Position relative to each other
 
 <div>{% comment %} The theme makes the parent of a table scroll. {% endcomment %}
 <table class="results">
-  <thead><tr><th scope="col">Position error</th><th scope="col">Alone</th><th scope="col">With BelVIO</th></tr></thead>
+  <thead><tr><th scope="col">Error between robots, median</th><th scope="col">Alone</th><th scope="col">Matches only</th><th scope="col">BelVIO</th></tr></thead>
   <tbody>
-    <tr><th scope="row">Between three robots in a room</th><td>16.4 cm</td><td>4.3 cm</td></tr>
-    <tr><th scope="row">Between five robots, back in the first room after four minutes in an office</th><td>114 cm</td><td>3.5 cm</td></tr>
-    <tr><th scope="row">Between three robots on a running track</th><td>6.6 m</td><td>0.5 m</td></tr>
-    <tr><th scope="row">Of a robot in the room after its camera failed</th><td>139 cm</td><td>13 cm</td></tr>
+    <tr><th scope="row">Three cameras in a room</th><td>12.7 cm</td><td>4.4 cm</td><td>3.5 cm</td></tr>
+    <tr><th scope="row">Three drones in a room</th><td>40 cm</td><td>27 cm</td><td>21 cm</td></tr>
+    <tr><th scope="row">Three wheeled robots on a running track</th><td>4.5 m</td><td>0.75 m</td><td>0.55 m</td></tr>
   </tbody>
 </table>
 </div>
 
-Sharing keeps the robots right relative to each other. It does not remove drift that they have in common: on the track, the path of each robot by itself, without the others, is about as accurate as alone. What improves is how the paths fit together.
+Most of the gain comes from the shared landmarks themselves. BelVIO lowers the error that is left by another 22 to 26%, and was better than matches only in all 15 runs.
+
+### Each robot's own path
+
+<div>
+<table class="results">
+  <thead><tr><th scope="col">Path error (ATE)</th><th scope="col">Alone</th><th scope="col">BelVIO</th><th scope="col">Change</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Three cameras in a room, mean</th><td>10.4 cm</td><td>7.7 cm</td><td>−26%</td></tr>
+    <tr class="part"><th scope="row">Robot 1</th><td>10.9 cm</td><td>10.1 cm</td><td>−7%</td></tr>
+    <tr class="part"><th scope="row">Robot 2</th><td>7.2 cm</td><td>4.7 cm</td><td>−35%</td></tr>
+    <tr class="part"><th scope="row">Robot 3</th><td>13.3 cm</td><td>8.2 cm</td><td>−39%</td></tr>
+    <tr><th scope="row">Three drones in a room, mean</th><td>24.6 cm</td><td>22.4 cm</td><td>−9%</td></tr>
+    <tr class="part"><th scope="row">Robot 1</th><td>14.2 cm</td><td>13.2 cm</td><td>−7%</td></tr>
+    <tr class="part"><th scope="row">Robot 2</th><td>45.1 cm</td><td>40.2 cm</td><td>−11%</td></tr>
+    <tr class="part"><th scope="row">Robot 3</th><td>14.2 cm</td><td>13.4 cm</td><td>−6%</td></tr>
+    <tr><th scope="row">Three wheeled robots on a running track, mean</th><td>193 cm</td><td>177 cm</td><td>−8%</td></tr>
+    <tr class="part"><th scope="row">Robot 1</th><td>97 cm</td><td>97 cm</td><td>0%</td></tr>
+    <tr class="part"><th scope="row">Robot 2</th><td>337 cm</td><td>322 cm</td><td>−5%</td></tr>
+    <tr class="part"><th scope="row">Robot 3</th><td>145 cm</td><td>112 cm</td><td>−23%</td></tr>
+  </tbody>
+</table>
+</div>
+
+Here each path is compared with the true one by itself, without the other robots. Sharing helps here too, but less: the error was lower in 40 of 45 cases. On the track, one robot gets most of the gain and another gets none. With matches only, the paths are the same as alone.
 
 ## Three robots in one room
 
@@ -58,7 +87,9 @@ Median position error between the robots after the first 30 seconds: **6.6 m** a
 
 The robots do not know where they start. Each tracks alone until its matches with another robot agree well enough on where they are to each other. Here all three are linked after 12 seconds. The error between them is 1.3 m at that moment and 0.6 m after 30 seconds.
 
-<p class="recording-note">Bright curves join robots that see the same landmarks at that moment. Messages arrive 50 ms late. The track is shown with the newest version of BelVIO, the room and the office with earlier ones. Room and office: errors are measured with motion capture, which covers only the first room. The recordings are from the <a href="https://cvg.cit.tum.de/data/datasets/visual-inertial-dataset">TUM VI dataset</a> (CC BY 4.0). They were made one after another and are replayed as one team. Track: sequence Playground_1 of the <a href="https://pengyu-team.github.io/S3E/">S3E dataset</a> (Feng et al., 2024; <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), driven by three robots at the same time, from 20 seconds on. Errors and the grey points come from the LiDARs of the robots, which BelVIO does not use. The robots alone are placed once, where they fit the first 30 seconds best. Camera failure: the same room recordings, with images that we made black. Every path is fitted once to motion capture over the first 19 seconds. The table gives the mean over three runs, one for each blind robot, of the median error while it has images again.</p>
+<p class="recording-note">Tables: the five runs of a team start 0.2 seconds apart, and the numbers are medians over them. Errors between robots are taken at the moments when all versions have linked the two robots. The robots alone are placed once, by their true paths over the first 30 seconds of motion. For its own path, each robot gets one fit of position and heading over the whole run. Room and drones are measured with motion capture, the track with LiDAR and without height. We also used these recordings while developing BelVIO, so tests on new ones are still to come. The drones are flight random3_0b of the <a href="https://doi.org/10.25452/figshare.plus.28386041.v1">MILUV dataset</a> (Shalaby et al., 2025, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), with the noise of their IMUs measured in flight.</p>
+
+<p class="recording-note">Recordings: they show single runs, partly of earlier versions, so their numbers differ a little from the tables. Bright curves join robots that see the same landmarks at that moment. Messages arrive 50 ms late. The track is shown with the newest version of BelVIO, the room and the office with earlier ones. Room and office: errors are measured with motion capture, which covers only the first room. The recordings are from the <a href="https://cvg.cit.tum.de/data/datasets/visual-inertial-dataset">TUM VI dataset</a> (CC BY 4.0). They were made one after another and are replayed as one team. Track: sequence Playground_1 of the <a href="https://pengyu-team.github.io/S3E/">S3E dataset</a> (Feng et al., 2024; <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), driven by three robots at the same time, from 20 seconds on. Errors and the grey points come from the LiDARs of the robots, which BelVIO does not use. The robots alone are placed once, where they fit the first 30 seconds best. Camera failure: the same room recordings, with images that we made black. Every path is fitted once to motion capture over the first 19 seconds. The two errors are the mean over three runs, one for each blind robot, of the median error while it has images again.</p>
 
 <script>
   // The videos play while they are visible, unless the reader prefers no motion.

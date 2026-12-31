@@ -319,6 +319,7 @@ a:focus-visible, button:focus-visible {
   thead th { color: var(--site-muted); font-size: 0.9rem; font-weight: 400; }
   td { white-space: nowrap; }
   td:last-child { font-weight: 700; }
+  tr.part { th, td { padding-top: 0.3rem; padding-bottom: 0.3rem; color: var(--site-muted); font-size: 0.9rem; font-weight: 400; } th { padding-left: 1rem; } }
 }
 
 .recording-note {
